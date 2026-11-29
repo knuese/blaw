@@ -49,6 +49,8 @@ export const getConfig = (path = 'blaw.json'): Config => {
     return err(
       `minWaitMinutes > maxWaitMinutes (${config.minWaitMinutes}, ${config.maxWaitMinutes})`
     )
+  } else if (maxWait > windowEnd.diff(windowStart, 'm')) {
+    return err('maxWait exceeds window duration')
   }
 
   return { minWait, maxWait, windowStart, windowEnd }
