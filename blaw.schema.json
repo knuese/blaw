@@ -21,7 +21,31 @@
       "type": "string",
       "description": "reminder window end time.",
       "pattern": "^\\d{1,2}:\\d{2}\\s(AM|PM)$"
+    },
+    "verses": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "properties": {
+          "reference": {
+            "type": "string",
+            "description": "Scripture reference"
+          },
+          "text": {
+            "type": "string",
+            "description": "Scripture text"
+          }
+        },
+        "required": ["reference", "text"]
+      }
     }
   },
-  "required": ["minWaitSeconds", "maxWaitSeconds", "windowStart", "windowEnd"]
+  "required": [
+    "minWaitMinutes",
+    "maxWaitMinutes",
+    "windowStart",
+    "windowEnd",
+    "verses"
+  ]
 }

@@ -2,6 +2,9 @@ import { type Config } from './config.ts'
 import dayjs from 'dayjs'
 import readline from 'node:readline'
 
+const randBetween = (min: number, max: number) =>
+  Math.floor(Math.random() * (max - min)) + min
+
 export const run = async (config: Config) => {
   console.log('Running Brother Lawrence reminders...')
 
@@ -22,7 +25,7 @@ export const run = async (config: Config) => {
       .second(0)
       .millisecond(0)
 
-    let nextWait = Math.floor(Math.random() * (maxWait - minWait + 1)) + minWait
+    let nextWait = randBetween(minWait, maxWait)
 
     if (now.isBefore(todayStart)) {
       nextWait += todayStart.diff(now, 'm')
@@ -35,7 +38,9 @@ export const run = async (config: Config) => {
 
     await new Promise((resolve) => setTimeout(resolve, nextWait * 60 * 1000))
 
-    console.log('\nREMINDER\n')
+    const vIndex = randBetween(0, config.verses.length)
+
+    console.log(config.verses[vIndex])
 
     const rl = readline.createInterface({
       input: process.stdin,

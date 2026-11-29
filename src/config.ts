@@ -15,6 +15,7 @@ export interface Config {
   maxWait: number
   windowStart: dayjs.Dayjs
   windowEnd: dayjs.Dayjs
+  verses: { reference: string; text: string }[]
 }
 
 export const getConfig = (path = 'blaw.json'): Config => {
@@ -38,8 +39,8 @@ export const getConfig = (path = 'blaw.json'): Config => {
     )
   }
 
-  const minWait = Number(config.minWaitMinutes)
-  const maxWait = Number(config.maxWaitMinutes)
+  const minWait = config.minWaitMinutes
+  const maxWait = config.maxWaitMinutes
 
   if (isNaN(minWait) || minWait < 1 || minWait > 180) {
     return err(`invalid minWaitMinutes: ${config.minWaitMinutes}`)
@@ -53,5 +54,9 @@ export const getConfig = (path = 'blaw.json'): Config => {
     return err('maxWait exceeds window duration')
   }
 
-  return { minWait, maxWait, windowStart, windowEnd }
+  if (config.verses.length < 3) {
+    return err(`must specify at least 3 verses, found ${config.verses.length}`)
+  }
+
+  return { minWait, maxWait, windowStart, windowEnd, verses: config.verses }
 }
