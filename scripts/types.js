@@ -59,7 +59,7 @@ function schemaToTs(node, indent = '') {
 
 // 2. Read the JSON file and write the TypeScript file
 const inputPath = path.resolve('./blaw.schema.json')
-const outputPath = path.resolve('./blaw.types.ts')
+const outputPath = path.resolve('src', 'blaw.types.ts')
 
 const rawSchema = fs.readFileSync(inputPath, 'utf-8')
 const schema = JSON.parse(rawSchema)
