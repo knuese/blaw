@@ -1,0 +1,48 @@
+import fs from 'node:fs'
+import { type BlawConfig } from './blaw.types.ts'
+import dayjs from 'dayjs'
+import customParseFormat from 'dayjs/plugin/customParseFormat.js'
+
+dayjs.extend(customParseFormat)
+
+const err = (msg: string) => {
+  console.error(msg)
+  process.exit(1)
+}
+
+export const getConfig = async (path = 'blaw.json') => {
+  if (!fs.existsSync(path)) {
+    return err(`${path} config file not found`)
+  }
+
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+  const config = JSON.parse(fs.readFileSync(path, 'utf-8')) as BlawConfig
+
+  const windowStart = dayjs(config.windowStart, 'h:mm A', true)
+  const windowEnd = dayjs(config.windowEnd, 'h:mm A', true)
+
+  if (!windowStart.isValid()) {
+    return err(`invalid window start: ${config.windowStart}`)
+  } else if (!windowEnd.isValid()) {
+    return err(`invalid window end: ${config.windowEnd}`)
+  } else if (!windowStart.isBefore(windowEnd)) {
+    return err(
+      `window start is after end (${config.windowStart}, ${config.windowEnd})`
+    )
+  }
+
+  const minWait = Number(config.minWaitMinutes)
+  const maxWait = Number(config.maxWaitMinutes)
+
+  if (isNaN(minWait) || minWait < 1 || minWait > 180) {
+    return err(`invalid minWaitMinutes: ${config.minWaitMinutes}`)
+  } else if (isNaN(maxWait) || maxWait < 1 || maxWait > 180) {
+    return err(`invalid maxWaitMinutes: ${config.maxWaitMinutes}`)
+  } else if (minWait > maxWait) {
+    return err(
+      `minWaitMinutes > maxWaitMinutes (${config.minWaitMinutes}, ${config.maxWaitMinutes})`
+    )
+  }
+
+  return { minWait, maxWait, windowStart, windowEnd }
+}

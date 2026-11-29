@@ -1,0 +1,27 @@
+{
+  "properties": {
+    "minWaitMinutes": {
+      "type": "number",
+      "description": "minimum amount of time to wait before the next reminder, in minutes.",
+      "minimum": 1,
+      "maximum": 180
+    },
+    "maxWaitMinutes": {
+      "type": "number",
+      "description": "maximum amount of time to wait before the next reminder, in minutes.",
+      "minimum": 1,
+      "maximum": 180
+    },
+    "windowStart": {
+      "type": "string",
+      "description": "reminder window start time.",
+      "pattern": "^\\d{1,2}:\\d{2}\\s(AM|PM)$"
+    },
+    "windowEnd": {
+      "type": "string",
+      "description": "reminder window end time.",
+      "pattern": "^\\d{1,2}:\\d{2}\\s(AM|PM)$"
+    }
+  },
+  "required": ["minWaitSeconds", "maxWaitSeconds", "windowStart", "windowEnd"]
+}
