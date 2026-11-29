@@ -10,7 +10,14 @@ const err = (msg: string) => {
   process.exit(1)
 }
 
-export const getConfig = async (path = 'blaw.json') => {
+export interface Config {
+  minWait: number
+  maxWait: number
+  windowStart: dayjs.Dayjs
+  windowEnd: dayjs.Dayjs
+}
+
+export const getConfig = (path = 'blaw.json'): Config => {
   if (!fs.existsSync(path)) {
     return err(`${path} config file not found`)
   }
