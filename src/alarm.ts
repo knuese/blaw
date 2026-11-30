@@ -1,6 +1,6 @@
-import * as os from 'node:os'
 import { exec } from 'node:child_process'
 import fs from 'node:fs'
+import * as os from 'node:os'
 
 export const playAlarm = (alarmFilePath = 'alarm.mp3') => {
   if (!fs.existsSync(alarmFilePath)) {

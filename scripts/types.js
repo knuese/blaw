@@ -1,6 +1,6 @@
+import { execSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
-import { execSync } from 'node:child_process'
 
 // 1. Recursive function to map JSON Schema nodes to TS type strings
 function schemaToTs(node, indent = '') {

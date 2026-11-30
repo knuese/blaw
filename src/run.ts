@@ -1,5 +1,7 @@
 import readline from 'node:readline'
+
 import dayjs from 'dayjs'
+
 import { playAlarm } from './alarm.ts'
 import { type Config } from './config.ts'
 import { type Opts } from './opts.ts'
