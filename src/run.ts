@@ -1,5 +1,6 @@
 import readline from 'node:readline'
 import dayjs from 'dayjs'
+import { playAlarm } from './alarm.ts'
 import { type Config } from './config.ts'
 import { type Opts } from './opts.ts'
 
@@ -38,6 +39,8 @@ export const run = async (config: Config, opts: Opts) => {
     }
 
     await new Promise((resolve) => setTimeout(resolve, nextWait * 60 * 1000))
+
+    playAlarm(opts.a)
 
     const vIndex = randBetween(0, config.verses.length)
     const verse = config.verses[vIndex]

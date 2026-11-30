@@ -6,7 +6,7 @@ const isFlag = (x: any): x is (typeof KNOWN_FLAGS)[number] =>
   KNOWN_FLAGS.includes(x)
 
 export const getOpts = (args: string[]) => {
-  const opts: Opts = { a: 'alarm.mp3', c: 'blaw.json' }
+  const opts: Opts = {}
 
   for (let i = 0; i < args.length; i++) {
     const flag = args[i].slice(1)
