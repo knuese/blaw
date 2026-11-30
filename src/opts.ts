@@ -1,14 +1,14 @@
-const KNOWN_FLAGS = ['p'] as const
+const KNOWN_FLAGS = ['a', 'c', 'm'] as const
 
-export type Opts = Record<(typeof KNOWN_FLAGS)[number], string>
+export type Opts = Partial<Record<(typeof KNOWN_FLAGS)[number], string>>
 
 const isFlag = (x: any): x is (typeof KNOWN_FLAGS)[number] =>
   KNOWN_FLAGS.includes(x)
 
 export const getOpts = (args: string[]) => {
-  const opts: Partial<Opts> = { p: 'blaw.json' }
+  const opts: Opts = { a: 'alarm.mp3', c: 'blaw.json' }
 
-  for (let i = 0; i < args.length; i += 2) {
+  for (let i = 0; i < args.length; i++) {
     const flag = args[i].slice(1)
 
     if (!isFlag(flag)) {
@@ -16,7 +16,12 @@ export const getOpts = (args: string[]) => {
       process.exit(1)
     }
 
-    opts[flag] = args[i + 1]
+    const next = args[i + 1]
+
+    if (!next?.startsWith('-')) {
+      opts[flag] = next
+      i++
+    }
   }
 
   return opts

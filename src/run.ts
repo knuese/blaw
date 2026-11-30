@@ -1,11 +1,12 @@
-import { type Config } from './config.ts'
-import dayjs from 'dayjs'
 import readline from 'node:readline'
+import dayjs from 'dayjs'
+import { type Config } from './config.ts'
+import { type Opts } from './opts.ts'
 
 const randBetween = (min: number, max: number) =>
   Math.floor(Math.random() * (max - min)) + min
 
-export const run = async (config: Config) => {
+export const run = async (config: Config, opts: Opts) => {
   console.log('Running Brother Lawrence reminders...')
 
   while (true) {
@@ -39,13 +40,25 @@ export const run = async (config: Config) => {
     await new Promise((resolve) => setTimeout(resolve, nextWait * 60 * 1000))
 
     const vIndex = randBetween(0, config.verses.length)
-
-    console.log(config.verses[vIndex])
+    const verse = config.verses[vIndex]
 
     const rl = readline.createInterface({
       input: process.stdin,
       output: process.stdout
     })
+
+    // memory mode
+    if ('m' in opts) {
+      console.log('\n' + verse.reference + '\n')
+
+      await new Promise((resolve) =>
+        rl.question('Press any key to reveal the verse: ', resolve)
+      )
+
+      console.log('\n' + verse.text + '\n')
+    } else {
+      console.log(`\n${verse.text} (${verse.reference})\n`)
+    }
 
     const answer = await new Promise((resolve) =>
       rl.question('Press <q> to quit, any other key to continue: ', (ans) => {
