@@ -10,25 +10,31 @@ const randBetween = (min: number, max: number) =>
   Math.floor(Math.random() * (max - min)) + min
 
 export const run = async (config: Config, opts: Opts) => {
+  const testMode = 't' in opts
+
+  if (testMode) {
+    console.log('running in test mode\n')
+  }
+
   while (true) {
     console.log('Running Brother Lawrence reminders...')
 
     const now = dayjs()
 
-    const { minWait, maxWait, windowStart, windowEnd } = config
-
     const todayStart = dayjs()
-      .hour(windowStart.hour())
-      .minute(windowStart.minute())
+      .hour(config.windowStart.hour())
+      .minute(config.windowStart.minute())
       .second(0)
       .millisecond(0)
 
     const todayEnd = dayjs()
-      .hour(windowEnd.hour())
-      .minute(windowEnd.minute())
+      .hour(config.windowEnd.hour())
+      .minute(config.windowEnd.minute())
       .second(0)
       .millisecond(0)
 
+    const minWait = testMode ? 1 : config.minWait
+    const maxWait = testMode ? 5 : config.maxWait
     let nextWait = randBetween(minWait, maxWait)
 
     if (now.isBefore(todayStart)) {
@@ -40,9 +46,12 @@ export const run = async (config: Config, opts: Opts) => {
       nextWait += todayStart.add(1, 'd').diff(now, 'm')
     }
 
-    await new Promise((resolve) => setTimeout(resolve, nextWait * 60 * 1000))
+    // convert minutes to milliseconds if not in test mode
+    nextWait *= (testMode ? 1 : 60) * 1000
 
-    playAlarm(opts.a)
+    await new Promise((resolve) => setTimeout(resolve, nextWait))
+
+    const alarmProcess = playAlarm(opts.a)
 
     const vIndex = randBetween(0, config.verses.length)
     const verse = config.verses[vIndex]
@@ -73,6 +82,7 @@ export const run = async (config: Config, opts: Opts) => {
     )
 
     if (answer === 'q') {
+      alarmProcess?.kill()
       return null
     }
 

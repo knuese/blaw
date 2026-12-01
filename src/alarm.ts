@@ -5,14 +5,15 @@ import * as os from 'node:os'
 export const playAlarm = (alarmFilePath = 'alarm.mp3') => {
   if (!fs.existsSync(alarmFilePath)) {
     console.error(`\nAlarm file ${alarmFilePath} not found\n`)
-    return
+    return null
   }
 
   const osName = os.platform()
 
-  if (osName === 'darwin') {
-    exec(`afplay ${alarmFilePath}`)
-  } else {
+  if (osName !== 'darwin') {
     console.warn(`\nAlarm not supported for ${osName}\n`)
+    return null
   }
+
+  return exec(`afplay ${alarmFilePath}`)
 }

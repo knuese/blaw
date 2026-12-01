@@ -1,4 +1,4 @@
-const KNOWN_FLAGS = ['a', 'c', 'm'] as const
+const KNOWN_FLAGS = ['a', 'c', 'm', 't'] as const
 
 export type Opts = Partial<Record<(typeof KNOWN_FLAGS)[number], string>>
 
