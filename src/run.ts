@@ -10,9 +10,9 @@ const randBetween = (min: number, max: number) =>
   Math.floor(Math.random() * (max - min)) + min
 
 export const run = async (config: Config, opts: Opts) => {
-  console.log('Running Brother Lawrence reminders...')
-
   while (true) {
+    console.log('Running Brother Lawrence reminders...')
+
     const now = dayjs()
 
     const { minWait, maxWait, windowStart, windowEnd } = config
@@ -75,5 +75,7 @@ export const run = async (config: Config, opts: Opts) => {
     if (answer === 'q') {
       return null
     }
+
+    console.clear()
   }
 }
