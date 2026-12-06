@@ -17,6 +17,8 @@ export const run = async (config: Config, opts: Opts) => {
     console.log('running in test mode\n')
   }
 
+  let availableVerses = [...config.verses]
+
   while (true) {
     console.log('Running Brother Lawrence reminders...')
 
@@ -52,12 +54,11 @@ export const run = async (config: Config, opts: Opts) => {
 
     await new Promise((resolve) => setTimeout(resolve, nextWait))
 
-    const alarmProcess = playAlarm(opts.a)
-
-    const vIndex = randBetween(0, config.verses.length)
-
-    const reference = config.verses[vIndex]
+    const vIndex = randBetween(0, availableVerses.length)
+    const reference = availableVerses[vIndex]
     const { text } = await getPassage(reference)
+
+    const alarmProcess = playAlarm(opts.a)
 
     const rl = readline.createInterface({
       input: process.stdin,
@@ -87,6 +88,13 @@ export const run = async (config: Config, opts: Opts) => {
     if (answer === 'q') {
       alarmProcess?.kill()
       return null
+    }
+
+    availableVerses.splice(vIndex, 1)
+
+    if (availableVerses.length === 0) {
+      // cycled through all the verses, reset the list
+      availableVerses = [...config.verses]
     }
 
     console.clear()
