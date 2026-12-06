@@ -17,7 +17,7 @@ export interface Config {
   maxWait: number
   windowStart: dayjs.Dayjs
   windowEnd: dayjs.Dayjs
-  verses: { reference: string; text: string }[]
+  verses: string[]
 }
 
 export const getConfig = (path = 'blaw.json'): Config => {

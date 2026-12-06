@@ -2,6 +2,10 @@
 
 Send random Bible verse reminders, inspired by Brother Lawrence's "Practicing the Presence of God".
 
+## API
+
+Verses specified in the config file are looked up using [bible-api.com](https://bible-api.com/).
+
 ## Usage
 
 1. Create a config file to set up the alert windows and verses to use. The default is a file named `blaw.json` in the

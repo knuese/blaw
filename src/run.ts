@@ -4,6 +4,7 @@ import dayjs from 'dayjs'
 
 import { playAlarm } from './alarm.ts'
 import { type Config } from './config.ts'
+import { getPassage } from './getPassage.ts'
 import { type Opts } from './opts.ts'
 
 const randBetween = (min: number, max: number) =>
@@ -54,7 +55,9 @@ export const run = async (config: Config, opts: Opts) => {
     const alarmProcess = playAlarm(opts.a)
 
     const vIndex = randBetween(0, config.verses.length)
-    const verse = config.verses[vIndex]
+
+    const reference = config.verses[vIndex]
+    const { text } = await getPassage(reference)
 
     const rl = readline.createInterface({
       input: process.stdin,
@@ -63,15 +66,15 @@ export const run = async (config: Config, opts: Opts) => {
 
     // memory mode
     if ('m' in opts) {
-      console.log('\n' + verse.reference + '\n')
+      console.log('\n' + reference + '\n')
 
       await new Promise((resolve) =>
         rl.question('Press any key to reveal the verse: ', resolve)
       )
 
-      console.log('\n' + verse.text + '\n')
+      console.log('\n' + text + '\n')
     } else {
-      console.log(`\n${verse.text} (${verse.reference})\n`)
+      console.log(`\n${text} (${reference})\n`)
     }
 
     const answer = await new Promise((resolve) =>

@@ -26,18 +26,8 @@
       "type": "array",
       "minItems": 3,
       "items": {
-        "type": "object",
-        "properties": {
-          "reference": {
-            "type": "string",
-            "description": "Scripture reference"
-          },
-          "text": {
-            "type": "string",
-            "description": "Scripture text"
-          }
-        },
-        "required": ["reference", "text"]
+        "type": "string",
+        "pattern": "^(\\d\\s)?[A-Za-z\\s]+\\s(\\d+(-\\d+)?|\\d+:\\d+(-\\d+)?)$"
       }
     }
   },

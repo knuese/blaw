@@ -4,8 +4,5 @@ export type BlawConfig = {
   maxWaitMinutes: number
   windowStart: string
   windowEnd: string
-  verses: {
-    reference: string
-    text: string
-  }[]
+  verses: string[]
 }
