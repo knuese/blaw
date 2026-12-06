@@ -12,11 +12,10 @@ export const getPassage = async (
 
   const res = await fetch(`https://bible-api.com/${ref}?${query}`)
 
-  const data: TResponse | { error: string } = await res.json()
-
-  if ('error' in data) {
-    throw new Error(`${reference} not found`)
+  if (!res.ok) {
+    console.error(`failed to look up ${reference}`)
+    throw new Error(await res.text())
   }
 
-  return data
+  return res.json()
 }
